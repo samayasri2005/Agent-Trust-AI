@@ -2,10 +2,10 @@ import { cn } from "@/lib/utils";
 import type { Severity } from "@/types/analysis";
 
 const severityClass: Record<Severity, string> = {
-  low: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  medium: "bg-amber-50 text-amber-700 ring-amber-200",
-  high: "bg-orange-50 text-orange-700 ring-orange-200",
-  critical: "bg-red-50 text-red-700 ring-red-200",
+  low: "bg-emerald-950/40 text-emerald-400 ring-emerald-500/30",
+  medium: "bg-amber-950/40 text-amber-400 ring-amber-500/30",
+  high: "bg-orange-950/40 text-orange-400 ring-orange-500/30",
+  critical: "bg-red-950/40 text-red-400 ring-red-500/30",
 };
 
 export function SeverityBadge({ severity }: { severity: Severity }) {

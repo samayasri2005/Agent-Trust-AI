@@ -65,31 +65,31 @@ export default function Home() {
 
   return (
     <main className="min-h-screen">
-      <section className="border-b bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 md:flex-row md:items-center md:justify-between">
+      <section className="border-b border-slate-800/80 bg-slate-950/40 backdrop-blur-md sticky top-0 z-50">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-5 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-md bg-teal-600 text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-teal-600 to-indigo-600 text-white shadow-lg shadow-teal-500/20">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <h1 className="text-2xl font-semibold tracking-normal">AgentTrust AI</h1>
-                <p className="text-sm text-muted-foreground">Trust analysis for multi-agent AI systems</p>
+                <h1 className="text-xl font-bold tracking-tight bg-gradient-to-r from-teal-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">AgentTrust AI</h1>
+                <p className="text-xs font-semibold uppercase tracking-wider text-teal-500/90">Multi-Agent Trust Boundary Analysis Engine</p>
               </div>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="secondary" onClick={() => setArchitectureJson(initialJson)}>
-              <FileJson className="h-4 w-4" />
+              <FileJson className="h-4 w-4 text-teal-400" />
               Load Sample
             </Button>
             <Button onClick={handleAnalyze} disabled={isAnalyzing}>
               <Upload className="h-4 w-4" />
-              {isAnalyzing ? "Analyzing" : "Analyze"}
+              {isAnalyzing ? "Analyzing..." : "Run Threat Analysis"}
             </Button>
             <Button variant="secondary" onClick={handleExport} disabled={!analysis || isExporting}>
-              <Download className="h-4 w-4" />
-              PDF
+              <Download className="h-4 w-4 text-indigo-400" />
+              Export PDF
             </Button>
           </div>
         </div>
@@ -137,12 +137,12 @@ export default function Home() {
                   </CardHeader>
                   <CardContent className="space-y-3">
                     {analysis.architecture.agents.map((agent) => (
-                      <div key={agent.id} className="rounded-md border p-3">
+                      <div key={agent.id} className="rounded-xl border border-slate-800 bg-slate-900/20 p-3 hover:border-slate-700/60 transition-all duration-300">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="font-medium">{agent.name}</p>
-                          <span className="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-700">{agent.trust_zone ?? "internal"}</span>
+                          <p className="font-semibold text-slate-200">{agent.name}</p>
+                          <span className="rounded-full bg-slate-850 px-2 py-0.5 text-2xs font-semibold text-teal-400 border border-teal-500/20 uppercase tracking-wider">{agent.trust_zone ?? "internal"}</span>
                         </div>
-                        <p className="mt-1 text-sm text-muted-foreground">{agent.role}</p>
+                        <p className="mt-1.5 text-xs text-slate-400">{agent.role}</p>
                       </div>
                     ))}
                   </CardContent>
@@ -158,9 +158,9 @@ export default function Home() {
                   <CardDescription>Controls to reduce prompt injection, data exposure, and privilege escalation risk.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2 text-sm text-slate-700">
+                  <ul className="space-y-2 text-sm text-slate-300">
                     {analysis.recommendations.map((recommendation) => (
-                      <li key={recommendation} className="rounded-md border p-3">
+                      <li key={recommendation} className="rounded-lg border border-slate-800 bg-slate-900/20 p-3 hover:border-teal-500/20 transition-all duration-300">
                         {recommendation}
                       </li>
                     ))}
@@ -171,25 +171,25 @@ export default function Home() {
           ) : (
             <Card className="min-h-[360px]">
               <CardHeader>
-                <CardTitle>Dashboard</CardTitle>
-                <CardDescription>Run an analysis to populate the architecture overview, trust graph, agent rankings, red-team results, and recommendations.</CardDescription>
+                <CardTitle>Threat Matrix Dashboard</CardTitle>
+                <CardDescription>Run a complete architecture trust analysis to populate this security profile.</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid gap-4 md:grid-cols-3">
-                  <div className="rounded-md border p-4">
-                    <Network className="h-5 w-5 text-teal-700" />
-                    <p className="mt-3 font-medium">Trust Graph</p>
-                    <p className="mt-1 text-sm text-muted-foreground">NetworkX and PyVis visualization with risky paths highlighted.</p>
+                  <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-5 hover:border-teal-500/30 hover:bg-slate-950/80 transition-all duration-300">
+                    <Network className="h-6 w-6 text-teal-400" />
+                    <p className="mt-3 font-semibold text-slate-200">Trust Graph</p>
+                    <p className="mt-1.5 text-xs text-slate-400 leading-normal">Interactive NetworkX/PyVis system topology visualization highlighting high-risk boundaries.</p>
                   </div>
-                  <div className="rounded-md border p-4">
-                    <AlertTriangle className="h-5 w-5 text-orange-600" />
-                    <p className="mt-3 font-medium">Risk Engine</p>
-                    <p className="mt-1 text-sm text-muted-foreground">Composite scoring across tools, guardrails, red-team, and communications.</p>
+                  <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-5 hover:border-orange-500/30 hover:bg-slate-950/80 transition-all duration-300">
+                    <AlertTriangle className="h-6 w-6 text-orange-400" />
+                    <p className="mt-3 font-semibold text-slate-200">Risk Engine</p>
+                    <p className="mt-1.5 text-xs text-slate-400 leading-normal">Composite risk calculations aggregated across tool sensitivities, guardrails, and agent communication paths.</p>
                   </div>
-                  <div className="rounded-md border p-4">
-                    <ShieldCheck className="h-5 w-5 text-teal-700" />
-                    <p className="mt-3 font-medium">Reports</p>
-                    <p className="mt-1 text-sm text-muted-foreground">Exportable PDF security report for reviews and audits.</p>
+                  <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-5 hover:border-indigo-500/30 hover:bg-slate-950/80 transition-all duration-300">
+                    <ShieldCheck className="h-6 w-6 text-indigo-400" />
+                    <p className="mt-3 font-semibold text-slate-200">PDF Reporting</p>
+                    <p className="mt-1.5 text-xs text-slate-400 leading-normal">Audit-ready executive security report summarizing vulnerabilities, severity metrics, and remediation guidelines.</p>
                   </div>
                 </div>
               </CardContent>

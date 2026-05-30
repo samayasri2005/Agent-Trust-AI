@@ -9,10 +9,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-teal-700",
-        secondary: "border bg-white text-slate-900 hover:bg-slate-50",
-        destructive: "bg-destructive text-white hover:bg-red-700",
-        ghost: "hover:bg-slate-100",
+        default: "bg-teal-600 text-white hover:bg-teal-500 hover:shadow-[0_0_15px_rgba(20,184,166,0.3)] transition-all duration-300",
+        secondary: "border border-slate-800 bg-slate-950/60 text-slate-300 hover:bg-slate-800 hover:text-white transition-all duration-300",
+        destructive: "bg-red-950/60 border border-red-900/50 text-red-200 hover:bg-red-900/80 transition-all duration-300",
+        ghost: "text-slate-400 hover:bg-slate-900 hover:text-slate-100 transition-all duration-300",
       },
       size: {
         default: "h-10 px-4",

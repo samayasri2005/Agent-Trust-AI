@@ -21,3 +21,4 @@ coverage/
 # system
 .DS_Store
 
+.vercel

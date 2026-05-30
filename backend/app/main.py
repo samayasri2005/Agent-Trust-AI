@@ -12,9 +12,10 @@ app = FastAPI(
     description="Trust analysis API for multi-agent AI architectures.",
 )
 
+origins = [o.strip() for o in settings.frontend_origin.split(",")] if settings.frontend_origin else ["*"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
