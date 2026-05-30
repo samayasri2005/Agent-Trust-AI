@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# build artifacts
+.next/
+dist/
+build/
+coverage/
+.pytest_cache/
+.mypy_cache/
+
+# environment
+.env
+.env.local
+.env.*.local
+
+# system
+.DS_Store
+
