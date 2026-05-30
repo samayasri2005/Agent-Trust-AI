@@ -56,11 +56,10 @@ def build_graph(architecture: Architecture, scores: list[AgentRiskScore]) -> Gra
         if path.direction == "bidirectional":
             graph.add_edge(path.target, path.source, color=color, width=width)
 
-    net = Network(height="520px", width="100%", directed=True, bgcolor="#0f172a", font_color="#f8fafc")
+    net = Network(height="520px", width="100%", directed=True, bgcolor="#0f172a", font_color="#f8fafc", cdn_resources="in_line")
     net.from_nx(graph)
     net.toggle_physics(True)
     graph_html = net.generate_html(notebook=False)
-    safe_html = graph_html.replace("</script>", "<\\/script>")
 
-    return GraphResponse(html=html.unescape(safe_html), nodes=nodes, edges=edges)
+    return GraphResponse(html=graph_html, nodes=nodes, edges=edges)
 

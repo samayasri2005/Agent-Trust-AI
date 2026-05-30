@@ -10,7 +10,7 @@ export function TrustGraph({ html }: { html: string }) {
       <CardContent>
         <iframe
           title="Trust graph"
-          sandbox="allow-scripts"
+          sandbox="allow-scripts allow-same-origin"
           srcDoc={html}
           className="h-[540px] w-full rounded-md border bg-slate-950"
         />
